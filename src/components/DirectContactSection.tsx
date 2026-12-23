@@ -201,7 +201,12 @@ export function DirectContactSection({
               </div>
             </a>
 
-            <div className="flex items-start gap-3">
+            <a
+              href={OFFICE_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-3 transition-colors"
+            >
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-maroon-soft text-maroon">
                 <MapPin className="h-4 w-4" />
               </span>
@@ -209,11 +214,12 @@ export function DirectContactSection({
                 <p className="text-xs font-medium text-ink-muted">
                   {copy.locationLabel}
                 </p>
-                <p className="mt-0.5 text-sm font-semibold leading-snug text-ink">
-                  {OFFICE_INFO.propertyArea[language]}
+                <p className="mt-0.5 inline-flex items-start gap-1 text-sm font-semibold leading-snug text-ink group-hover:text-maroon">
+                  <span>{OFFICE_INFO.propertyArea[language]}</span>
+                  <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted group-hover:text-maroon" />
                 </p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>

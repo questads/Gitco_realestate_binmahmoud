@@ -19,8 +19,8 @@ export const WHATSAPP_LINES: WhatsAppLine[] = [
       ar: 'رحيم',
     },
     focus: {
-      en: 'Property Advisor · Bin Mahmoud',
-      ar: 'مستشار عقاري · بن محمود',
+      en: 'Property Advisor · Gitco Team',
+      ar: 'مستشار عقاري · فريق جيتكو',
     },
     onPosters: {
       en: 'Bin Mahmoud 2BHK & 3BHK Leasing',
@@ -38,8 +38,8 @@ export const WHATSAPP_LINES: WhatsAppLine[] = [
       ar: 'شميم',
     },
     focus: {
-      en: 'Property Advisor · Bin Mahmoud',
-      ar: 'مستشار عقاري · بن محمود',
+      en: 'Property Advisor · Gitco Team',
+      ar: 'مستشار عقاري · فريق جيتكو',
     },
     onPosters: {
       en: 'Bin Mahmoud 2BHK & 3BHK Leasing',
@@ -57,8 +57,8 @@ export const WHATSAPP_LINES: WhatsAppLine[] = [
       ar: 'صالح',
     },
     focus: {
-      en: 'Property Advisor · Bin Mahmoud',
-      ar: 'مستشار عقاري · بن محمود',
+      en: 'Property Advisor · Gitco Team',
+      ar: 'مستشار عقاري · فريق جيتكو',
     },
     onPosters: {
       en: 'Bin Mahmoud 2BHK & 3BHK Leasing',
@@ -76,8 +76,8 @@ export const WHATSAPP_LINES: WhatsAppLine[] = [
       ar: 'محسن',
     },
     focus: {
-      en: 'Property Advisor · Bin Mahmoud',
-      ar: 'مستشار عقاري · بن محمود',
+      en: 'Property Advisor · Gitco Team',
+      ar: 'مستشار عقاري · فريق جيتكو',
     },
     onPosters: {
       en: 'Bin Mahmoud 2BHK & 3BHK Leasing',
@@ -86,8 +86,24 @@ export const WHATSAPP_LINES: WhatsAppLine[] = [
   },
 ];
 
-// Exterior -> Interior -> Amenities sequence for the slow circular hero scroller & photo gallery
+export const HERO_BUILDING_URL = '/assets/optimized/hero-building.webp';
+
+// Exterior -> Interior -> Amenities sequence for the photo gallery
 export const PROPERTY_GALLERY: GalleryPhoto[] = [
+  {
+    id: 'exterior-balconies',
+    category: 'exterior',
+    thumbUrl: '/assets/optimized/hero-building-sm.webp',
+    fullUrl: '/assets/optimized/hero-building-lg.webp',
+    caption: {
+      en: 'Building Facade & Balconies',
+      ar: 'واجهة المبنى والشرفات',
+    },
+    alt: {
+      en: 'Brand-new white and gray residential building in Bin Mahmoud featuring glass balconies and covered parking entrance',
+      ar: 'مبنى سكني جديد في بن محمود يتميز بشرفات زجاجية ومدخل مواقف مغطى',
+    },
+  },
   {
     id: 'exterior-wide',
     category: 'exterior',
@@ -95,25 +111,11 @@ export const PROPERTY_GALLERY: GalleryPhoto[] = [
     fullUrl: '/assets/optimized/exterior-wide-lg.webp',
     caption: {
       en: 'Building Exterior · Bin Mahmoud',
-      ar: 'واجهة المبنى · بن محمود',
+      ar: 'المبنى من الخارج · بن محمود',
     },
     alt: {
       en: 'Full exterior view of the brand-new white and grey residential building in Bin Mahmoud, Doha',
       ar: 'إطلالة خارجية كاملة للمبنى السكني الجديد في بن محمود بالدوحة',
-    },
-  },
-  {
-    id: 'exterior-balconies',
-    category: 'exterior',
-    thumbUrl: '/assets/optimized/exterior-balconies-sm.webp',
-    fullUrl: '/assets/optimized/exterior-balconies-lg.webp',
-    caption: {
-      en: 'Facade & Balconies · Parking Entrance',
-      ar: 'الواجهة والشرفات · مدخل المواقف',
-    },
-    alt: {
-      en: 'Residential building facade featuring glass upper-floor balconies and covered parking entrance',
-      ar: 'واجهة المبنى السكني مع شرفات زجاجية علوية ومدخل المواقف المغطاة',
     },
   },
   {
@@ -286,9 +288,10 @@ export const PROPERTY_GALLERY: GalleryPhoto[] = [
 
 export const OFFICE_INFO = {
   propertyArea: {
-    en: 'Bin Mahmoud · Near Hamad Hospital, Al Jazeera Street & Metro Station',
-    ar: 'بن محمود · قرب مستشفى حمد وشارع الجزيرة ومحطة المترو',
+    en: 'Bin Mahmoud · Near Hamad Hospital & Metro',
+    ar: 'بن محمود · قرب مستشفى حمد والمترو',
   },
+  mapsUrl: 'https://maps.app.goo.gl/36iMuDHRUnWuFTiFA',
   landline: '+974 4467 3738',
   landlineHref: 'tel:+97444673738',
   email: 'realestate@gitcogroup.com',
@@ -309,8 +312,8 @@ export const RESIDENCES: Residence[] = [
       ar: 'فريج بن محمود، الدوحة',
     },
     subtitle: {
-      en: 'Ideal for couples, executives, and small families seeking central Doha convenience.',
-      ar: 'مثالية للأزواج والتنفيذيين والعائلات الصغيرة الباحثين عن سكن مركزي في الدوحة.',
+      en: 'Smart, sleek, and steps from everything in central Doha.',
+      ar: 'تصميم أنيق وعملي في قلب الدوحة.',
     },
     monthlyRentQar: 7500,
     maintenanceIncluded: true,
@@ -346,8 +349,8 @@ export const RESIDENCES: Residence[] = [
       ar: ['مستشفى حمد', 'شارع الجزيرة', 'محطة مترو بن محمود'],
     },
     description: {
-      en: 'Thoughtfully furnished and brand new, this two-bedroom residence pairs bright living spaces with three full bathrooms, a modern kitchen equipped with major appliances, and a private balcony. Residents enjoy complimentary building maintenance, a fitness gym, a children’s play area, covered parking, and round-the-clock security—moments from Hamad Hospital and the Doha Metro.',
-      ar: 'شقة جديدة بالكامل ومفروشة بعناية من غرفتي نوم و3 حمامات، تجمع بين المساحات المشرقة والمطبخ العصري المجهز بالكامل والشرفة الخاصة. يستمتع السكان بصيانة شاملة مجانية ونادٍ رياضي ومنطقة ألعاب أطفال وموقف مغطى وأمن على مدار الساعة، على بُعد دقائق من مستشفى حمد ومحطة مترو الدوحة.',
+      en: 'Brand-new, fully furnished 2BHK with 3 bathrooms, modern kitchen, private balcony, covered parking, and free maintenance—minutes from Hamad Hospital and the Metro.',
+      ar: 'شقة جديدة مفروشة بالكامل من غرفتين و3 حمامات ومطبخ حديث وشرفة خاصة وموقف مغطى مع صيانة مجانية، على بُعد دقائق من مستشفى حمد والمترو.',
     },
     imageUrl: '/assets/optimized/living-wide-lg.webp',
     imageAlt: {
@@ -370,8 +373,8 @@ export const RESIDENCES: Residence[] = [
       ar: 'فريج بن محمود، الدوحة',
     },
     subtitle: {
-      en: 'Generous family layout combining modern finishes with effortless city connectivity.',
-      ar: 'تصميم عائلي رحب يجمع بين التشطيبات العصرية وسهولة التنقل في قلب الدوحة.',
+      en: 'Extra room for family life, wrapped in modern comfort.',
+      ar: 'مساحة أوسع للعائلة بأسلوب عصري مريح.',
     },
     monthlyRentQar: 8500,
     maintenanceIncluded: true,
@@ -407,8 +410,8 @@ export const RESIDENCES: Residence[] = [
       ar: ['مستشفى حمد', 'شارع الجزيرة', 'محطة مترو بن محمود'],
     },
     description: {
-      en: 'Created for families who value comfort and space, this brand-new three-bedroom residence offers an inviting living and dining hall, three contemporary bathrooms, a fully fitted kitchen, and a private balcony. Complete with included maintenance, on-site gym, kids’ play area, dedicated parking, and 24/7 security right off Al Jazeera Street.',
-      ar: 'صُممت هذه الشقة الجديدة للعائلات الباحثة عن الرحابة والراحة، وتضم 3 غرف نوم وصالة معيشة وطعام واسعة و3 حمامات حديثة ومطبخاً مجهزاً بالكامل وشرفة خاصة. تشمل الإقامة صيانة مجانية ونادياً رياضياً ومنطقة ألعاب أطفال وموقفاً مخصصاً وأمناً على مدار الساعة بالقرب من شارع الجزيرة.',
+      en: 'Spacious brand-new 3BHK with 3 bathrooms, fitted kitchen, private balcony, dedicated parking, 24/7 security, and maintenance included right off Al Jazeera Street.',
+      ar: 'شقة عائلية جديدة وواسعة من 3 غرف و3 حمامات ومطبخ مجهز وشرفة خاصة وموقف مخصص وأمن على مدار الساعة مع صيانة مجانية قرب شارع الجزيرة.',
     },
     imageUrl: '/assets/optimized/living-tv-lg.webp',
     imageAlt: {
@@ -432,27 +435,25 @@ export const UI_COPY = {
     headerCta: 'WhatsApp',
     langSwitch: 'عربي',
     hero: {
-      eyebrow: 'Bin Mahmoud, Doha · Steps from Hamad Hospital & Metro',
-      title: 'Modern furnished living in the heart of Bin Mahmoud.',
-      subtitle:
-        'Move into a brand-new 2BHK or 3BHK residence designed for everyday comfort—complete with contemporary furniture, covered parking, building amenities, and maintenance included.',
-      primaryCta: 'Schedule a Viewing',
-      secondaryCta: 'Explore Apartments',
-      adMatchBannerPrefix: 'Filtered for your search:',
-      quick2bhk: '2BHK · QAR 7,500 / mo',
-      quick3bhk: '3BHK · QAR 8,500 / mo',
+      eyebrow: 'Bin Mahmoud, Doha',
+      title: 'Brand-New Living. Ready Today.',
+      subtitle: 'Furnished 2BHK & 3BHK steps from Hamad Hospital & Metro.',
+      primaryCta: 'Schedule a Visit',
+      secondaryCta: 'View Apartments',
+      adMatchBannerPrefix: 'Matched for your search:',
+      quick2bhk: '2BHK · QAR 7,500',
+      quick3bhk: '3BHK · QAR 8,500',
     },
     trustStrip: [
-      { value: 'QAR 7,500', label: '2BHK · 2 Beds, 3 Baths' },
-      { value: 'QAR 8,500', label: '3BHK · 3 Beds, 3 Baths' },
-      { value: 'Included', label: 'Year-round maintenance' },
-      { value: 'Same Day', label: 'Private viewing on WhatsApp' },
+      { value: 'QAR 7,500', label: '2BHK · 3 Baths' },
+      { value: 'QAR 8,500', label: '3BHK · 3 Baths' },
+      { value: 'Included', label: 'Free maintenance' },
+      { value: 'Same Day', label: 'WhatsApp visit' },
     ],
     units: {
-      eyebrow: 'Now Leasing · Bin Mahmoud',
-      title: 'Brand-new apartments tailored for city living',
-      subtitle:
-        'Two thoughtfully furnished layouts offering generous space, modern appliances, and effortless access across central Doha.',
+      eyebrow: 'Now Leasing',
+      title: 'Pick your space',
+      subtitle: 'Two move-in-ready furnished layouts in Bin Mahmoud.',
       filters: {
         all: 'All Units',
         '2bhk': '2 BHK',
@@ -461,36 +462,33 @@ export const UI_COPY = {
       perMonth: '/ month',
       maintenanceIncluded: 'Maintenance Included',
       posterBtn: 'Brochure',
-      detailsBtn: 'View Details',
-      whatsappBtn: 'Book a Viewing',
-      bedsLabel: 'Bedrooms',
-      bathsLabel: 'Bathrooms',
+      detailsBtn: 'Details',
+      whatsappBtn: 'Schedule a Visit',
+      bedsLabel: 'Beds',
+      bathsLabel: 'Baths',
       parkingLabel: 'Parking',
       amenitiesNote:
         '* Gym, swimming pool, and kids’ play park are currently under construction.',
     },
     gallery: {
-      eyebrow: 'Inside the Residences',
-      title: 'Step through your next home',
-      subtitle:
-        'Browse real photography from the building exterior and balconies through the living areas, bedrooms, kitchen, bathroom, and upcoming amenities. Tap any photo to enlarge.',
+      eyebrow: 'Photo Tour',
+      title: 'See it inside',
+      subtitle: 'Real photos, exterior to interior. Tap any image to zoom.',
       filters: {
         all: 'All',
         exterior: 'Exterior',
         interior: 'Interior',
         amenities: 'Amenities',
       },
-      swipeHint: 'Swipe to browse photos',
-      exteriorNotice:
-        'Photos feature our brand-new Bin Mahmoud residences. Arrange a private visit to inspect available floors in person.',
+      swipeHint: 'Swipe photos',
+      exteriorNotice: 'Real photos of our brand-new Bin Mahmoud building.',
       underConstructionNote:
         'Note: Gym, swimming pool, and kids’ play park are currently under construction.',
     },
     contact: {
-      eyebrow: 'Call Our Agents',
-      title: 'Speak with our agents today',
-      subtitle:
-        'Message or call any of our agents below for current floor availability, contract terms, and private viewing appointments.',
+      eyebrow: 'Gitco Team',
+      title: 'Talk to an advisor',
+      subtitle: 'Call or WhatsApp for floor availability and visits.',
       openWhatsApp: 'WhatsApp',
       callNow: 'Call',
       copy: 'Copy',
@@ -502,8 +500,9 @@ export const UI_COPY = {
       websiteLabel: 'Website',
     },
     footer: {
-      tagline:
-        'Your trusted partner in finding exceptional homes in Doha. Quality residential leasing backed by attentive service and local expertise.',
+      tagline: 'Modern homes in Doha, backed by dedicated leasing service.',
+      locationHeading: 'LOCATION',
+      openMapBtn: 'Open in Google Maps',
       contactHeading: 'CONTACT',
       phoneLabel: 'Phone',
       emailLabel: 'Email',
@@ -511,8 +510,7 @@ export const UI_COPY = {
     },
     modal: {
       title: 'Call Our Agents',
-      subtitle:
-        'Choose an agent below to call directly or send a personalized WhatsApp message.',
+      subtitle: 'Pick an advisor to call or chat on WhatsApp.',
       unitSelectLabel: 'Apartment inquiry',
       noteLabel: 'Preferred viewing day or time (optional)',
       notePlaceholder: 'e.g., Tomorrow after 5:00 PM',
@@ -524,13 +522,13 @@ export const UI_COPY = {
     },
     drawer: {
       closeLabel: 'Close details',
-      specsTitle: 'Apartment Overview',
-      highlightsTitle: 'Features & Amenities',
-      landmarksTitle: 'Minutes Away From',
+      specsTitle: 'Overview',
+      highlightsTitle: 'Highlights',
+      landmarksTitle: 'Nearby',
       posterNumbersLabel: 'Direct Leasing Numbers',
       showPoster: 'Brochure',
       showPhotos: 'Photos',
-      bookCta: 'Schedule a Viewing on WhatsApp',
+      bookCta: 'Schedule a Visit',
       beds: 'Bedrooms',
       baths: 'Bathrooms',
       parking: 'Parking',
@@ -538,7 +536,7 @@ export const UI_COPY = {
       included: 'Included',
     },
     mobileBar: {
-      whatsapp: 'Book Viewing',
+      whatsapp: 'Schedule a Visit',
       call: 'Call',
     },
   },
@@ -552,27 +550,25 @@ export const UI_COPY = {
     headerCta: 'واتساب',
     langSwitch: 'EN',
     hero: {
-      eyebrow: 'بن محمود، الدوحة · بالقرب من مستشفى حمد والمترو',
-      title: 'سكن عصري مفروش في قلب بن محمود.',
-      subtitle:
-        'انتقل إلى شقة جديدة من غرفتين أو 3 غرف صُممت لراحتك اليومية، مع أثاث حديث ومواقف مغطاة ومرافق متكاملة وصيانة شاملة.',
-      primaryCta: 'احجز موعد معاينة',
-      secondaryCta: 'استكشف الشقق',
-      adMatchBannerPrefix: 'النتائج المطابقة لبحثك:',
-      quick2bhk: 'غرفتين · 7,500 ر.ق / شهرياً',
-      quick3bhk: '3 غرف · 8,500 ر.ق / شهرياً',
+      eyebrow: 'بن محمود، الدوحة',
+      title: 'سكن جديد كلياً. جاهز اليوم.',
+      subtitle: 'شقق مفروشة غرفتين و3 غرف قرب مستشفى حمد والمترو.',
+      primaryCta: 'احجز زيارة',
+      secondaryCta: 'عرض الشقق',
+      adMatchBannerPrefix: 'مطابق لبحثك:',
+      quick2bhk: 'غرفتين · 7,500 ر.ق',
+      quick3bhk: '3 غرف · 8,500 ر.ق',
     },
     trustStrip: [
       { value: '7,500 ر.ق', label: 'غرفتين · 3 حمامات' },
       { value: '8,500 ر.ق', label: '3 غرف · 3 حمامات' },
-      { value: 'مشمولة', label: 'صيانة على مدار العام' },
-      { value: 'بنفس اليوم', label: 'معاينة خاصة عبر واتساب' },
+      { value: 'مشمولة', label: 'صيانة مجانية' },
+      { value: 'بنفس اليوم', label: 'زيارة عبر واتساب' },
     ],
     units: {
-      eyebrow: 'متاحة للتأجير الآن · بن محمود',
-      title: 'شقق جديدة كلياً لحياة مريحة في الدوحة',
-      subtitle:
-        'خياران مفروشان بعناية يجمعان بين المساحات الرحبة والأجهزة الحديثة والموقع الحيوي في وسط المدينة.',
+      eyebrow: 'متاحة للتأجير',
+      title: 'اختر شقتك',
+      subtitle: 'خياران مفروشان وجاهزان للسكن في بن محمود.',
       filters: {
         all: 'الكل',
         '2bhk': 'غرفتين',
@@ -582,7 +578,7 @@ export const UI_COPY = {
       maintenanceIncluded: 'شامل الصيانة',
       posterBtn: 'البروشور',
       detailsBtn: 'التفاصيل',
-      whatsappBtn: 'احجز معاينة',
+      whatsappBtn: 'احجز زيارة',
       bedsLabel: 'غرف',
       bathsLabel: 'حمامات',
       parkingLabel: 'مواقف',
@@ -590,27 +586,24 @@ export const UI_COPY = {
         '* النادي الرياضي والمسبح ومنطقة ألعاب الأطفال قيد الإنشاء حالياً.',
     },
     gallery: {
-      eyebrow: 'جولة داخل الشقق',
-      title: 'تعرّف على تفاصيل منزلك القادم',
-      subtitle:
-        'استعرض صوراً حقيقية من واجهة المبنى والشرفات وحتى الصالات وغرف النوم والمطبخ والحمامات والمرافق. اضغط على أي صورة للتكبير.',
+      eyebrow: 'جولة مصورة',
+      title: 'تعرّف على التفاصيل',
+      subtitle: 'صور حقيقية من الخارج إلى الداخل. اضغط للتكبير.',
       filters: {
         all: 'الكل',
         exterior: 'الواجهة',
         interior: 'الداخلي',
         amenities: 'المرافق',
       },
-      swipeHint: 'اسحب لتصفح الصور',
-      exteriorNotice:
-        'جميع الصور لشققنا الجديدة في بن محمود. تواصل معنا لحجز زيارة خاصة والاطلاع على الأدوار المتاحة.',
+      swipeHint: 'اسحب الصور',
+      exteriorNotice: 'صور حقيقية لمبنانا الجديد في بن محمود.',
       underConstructionNote:
         'ملاحظة: النادي الرياضي والمسبح ومنطقة ألعاب الأطفال قيد الإنشاء حالياً.',
     },
     contact: {
-      eyebrow: 'اتصل بوكلائنا',
-      title: 'تواصل مع وكلائنا اليوم',
-      subtitle:
-        'تواصل عبر واتساب أو الهاتف مع أي من وكلائنا أدناه لمعرفة الطوابق المتاحة وشروط العقد وحجز موعد معاينة يناسبك.',
+      eyebrow: 'فريق جيتكو',
+      title: 'تواصل مع مستشار',
+      subtitle: 'اتصل أو راسلنا عبر واتساب للمعاينة والتوافر.',
       openWhatsApp: 'واتساب',
       callNow: 'اتصال',
       copy: 'نسخ',
@@ -622,8 +615,9 @@ export const UI_COPY = {
       websiteLabel: 'الموقع الرسمي',
     },
     footer: {
-      tagline:
-        'شريكك الموثوق للعثور على سكن استثنائي في الدوحة. خدمات تأجير سكني راقية مدعومة بخبرة محلية واهتمام شخصي.',
+      tagline: 'مساكن عصرية في الدوحة بخدمة تأجير متميزة.',
+      locationHeading: 'الموقع',
+      openMapBtn: 'افتح في خرائط جوجل',
       contactHeading: 'تواصل معنا',
       phoneLabel: 'الهاتف',
       emailLabel: 'البريد الإلكتروني',
@@ -631,8 +625,7 @@ export const UI_COPY = {
     },
     modal: {
       title: 'اتصل بوكلائنا',
-      subtitle:
-        'اختر أحد وكلائنا أدناه للاتصال المباشر أو إرسال رسالة واتساب جاهزة.',
+      subtitle: 'اختر مستشاراً للاتصال أو محادثة واتساب.',
       unitSelectLabel: 'الاستفسار عن',
       noteLabel: 'اليوم أو الوقت المفضل للمعاينة (اختياري)',
       notePlaceholder: 'مثال: غداً بعد الساعة 5:00 مساءً',
@@ -644,13 +637,13 @@ export const UI_COPY = {
     },
     drawer: {
       closeLabel: 'إغلاق التفاصيل',
-      specsTitle: 'نظرة عامة على الشقة',
-      highlightsTitle: 'المزايا والمرافق',
-      landmarksTitle: 'معالم قريبة منك',
+      specsTitle: 'نظرة عامة',
+      highlightsTitle: 'المزايا',
+      landmarksTitle: 'معالم قريبة',
       posterNumbersLabel: 'أرقام التأجير المباشرة',
       showPoster: 'البروشور',
       showPhotos: 'الصور',
-      bookCta: 'احجز موعد معاينة عبر واتساب',
+      bookCta: 'احجز زيارة',
       beds: 'غرف النوم',
       baths: 'الحمامات',
       parking: 'المواقف',
@@ -658,7 +651,7 @@ export const UI_COPY = {
       included: 'مشمولة',
     },
     mobileBar: {
-      whatsapp: 'احجز معاينة',
+      whatsapp: 'احجز زيارة',
       call: 'اتصال',
     },
   },

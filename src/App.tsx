@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ExternalLink,
   Image as ImageIcon,
   Mail,
   MapPin,
@@ -16,6 +17,7 @@ import { ResidenceDetailDrawer } from './components/ResidenceDetailDrawer';
 import { WhatsAppSelectorModal } from './components/WhatsAppSelectorModal';
 import {
   BRAND_LOGO_WINE_URL,
+  HERO_BUILDING_URL,
   OFFICE_INFO,
   PROPERTY_GALLERY,
   RESIDENCES,
@@ -50,6 +52,7 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [waModalOpen, setWaModalOpen] = useState(false);
   const [waContext, setWaContext] = useState<WhatsAppContext>({});
+  const [heroOverlayOpen, setHeroOverlayOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const copy = UI_COPY[language];
@@ -77,12 +80,6 @@ export default function App() {
     if (galleryFilter === 'all') return PROPERTY_GALLERY;
     return PROPERTY_GALLERY.filter((photo) => photo.category === galleryFilter);
   }, [galleryFilter]);
-
-  // Duplicate sequence so the CSS translate3d(-50% -> 0%) left-to-right loop is seamless
-  const marqueeSlides = useMemo(
-    () => [...PROPERTY_GALLERY, ...PROPERTY_GALLERY],
-    []
-  );
 
   const handleToggleLanguage = () => {
     const next: Language = language === 'en' ? 'ar' : 'en';
@@ -143,129 +140,117 @@ export default function App() {
       />
 
       <main>
-        {/* First-Sight Dark-Shaded Hero with Slow Circular Left-to-Right Exterior -> Interior Scroller */}
-        <section className="hero-marquee-wrapper relative overflow-hidden bg-black text-white">
-          <div
-            dir="ltr"
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <div className="hero-marquee-track h-full">
-              {marqueeSlides.map((slide, idx) => (
+        {/* First-Sight Flow: 1. Clean Building Photo (shade + CTAs reveal on hover/focus/tap) -> 2. Short Catchy Content */}
+        <section className="bg-ivory">
+          {/* 1. The Building */}
+          <div className="bg-gradient-to-b from-[#497db8] via-[#6798ce] to-ivory sm:pt-6">
+            <div className="mx-auto max-w-4xl sm:px-6">
+              <div
+                onClick={() => setHeroOverlayOpen((prev) => !prev)}
+                onMouseLeave={() => setHeroOverlayOpen(false)}
+                className="group relative cursor-pointer overflow-hidden bg-[#497db8] sm:rounded-2xl sm:shadow-xl"
+              >
+                <img
+                  src={HERO_BUILDING_URL}
+                  alt={
+                    language === 'ar'
+                      ? 'مبنى جيتكو السكني الجديد في بن محمود بالدوحة'
+                      : 'Brand-new Gitco residential building in Bin Mahmoud, Doha'
+                  }
+                  width={900}
+                  height={820}
+                  className="mx-auto max-h-[58svh] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] sm:max-h-[520px]"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+
+                {/* Subtle darker shade revealed on hover / focus / tap */}
                 <div
-                  key={`${slide.id}-${idx}`}
-                  className="h-full w-[82vw] shrink-0 sm:w-[46vw] lg:w-[32vw]"
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/52 to-black/62 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 ${
+                    heroOverlayOpen ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+
+                {/* Both CTA buttons centered inside the image, revealed on hover / focus / tap */}
+                <div
+                  className={`absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 ${
+                    heroOverlayOpen
+                      ? 'pointer-events-auto translate-y-0 opacity-100'
+                      : 'pointer-events-none translate-y-2 opacity-0'
+                  }`}
                 >
-                  <img
-                    src={slide.thumbUrl}
-                    alt=""
-                    width={720}
-                    height={480}
-                    className="h-full w-full object-cover"
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                    fetchPriority={idx === 0 ? 'high' : 'auto'}
-                    decoding="async"
-                  />
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      openWhatsAppPicker({});
+                    }}
+                    className="inline-flex h-12 w-full max-w-[260px] items-center justify-center gap-2 rounded-lg bg-whatsapp px-8 text-base font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.4)] ring-1 ring-white/25 transition-all hover:bg-whatsapp-dark active:scale-[0.98] cursor-pointer whitespace-nowrap sm:w-auto sm:max-w-none"
+                  >
+                    <MessageCircle className="h-5 w-5 shrink-0" />
+                    <span>{copy.hero.primaryCta}</span>
+                  </button>
+                  <a
+                    href="#units"
+                    onClick={(event) => event.stopPropagation()}
+                    className="inline-flex h-11 w-full max-w-[260px] items-center justify-center gap-2 rounded-lg border border-white/65 bg-black/35 px-6 text-sm font-semibold text-white backdrop-blur-[2px] transition-all hover:bg-white/20 active:scale-[0.98] whitespace-nowrap sm:w-auto sm:max-w-none"
+                  >
+                    <span>{copy.hero.secondaryCta}</span>
+                    <ArrowIcon className="h-4 w-4 shrink-0" />
+                  </a>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/82 via-black/62 to-black/86"
-          />
-
-          {/* Compact mobile-first above-the-fold framing */}
-          <div className="relative z-10 mx-auto flex min-h-[430px] max-w-6xl flex-col justify-center px-4 py-10 sm:min-h-[520px] sm:px-6 sm:py-16">
-            <div className="max-w-2xl">
-              {attribution.landingUnit !== 'all' && (
-                <p className="mb-2.5 text-xs font-semibold text-amber-300">
-                  {copy.hero.adMatchBannerPrefix}{' '}
-                  {copy.units.filters[attribution.landingUnit]}
-                </p>
-              )}
-
-              <p className="text-xs font-semibold tracking-wide text-amber-300 sm:text-sm">
-                {copy.hero.eyebrow}
+          {/* 2. Short Catchy Content */}
+          <div className="mx-auto max-w-3xl px-4 pt-6 pb-9 text-center sm:px-6 sm:pt-8 sm:pb-12">
+            {attribution.landingUnit !== 'all' && (
+              <p className="mb-2 text-xs font-semibold text-maroon">
+                {copy.hero.adMatchBannerPrefix}{' '}
+                {copy.units.filters[attribution.landingUnit]}
               </p>
+            )}
 
-              <h1 className="font-display mt-2 text-[clamp(1.85rem,5.2vw,3.6rem)] font-bold leading-[1.12] tracking-tight text-white text-balance">
-                {copy.hero.title}
-              </h1>
+            <p className="text-xs font-semibold tracking-wider text-maroon uppercase sm:text-sm">
+              {copy.hero.eyebrow}
+            </p>
 
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-4 sm:text-base">
-                {copy.hero.subtitle}
-              </p>
+            <h1 className="font-display mt-1.5 text-[clamp(1.8rem,5vw,3.15rem)] font-bold leading-[1.12] tracking-tight text-ink text-balance">
+              {copy.hero.title}
+            </h1>
 
-              {/* Thumb-friendly primary CTAs */}
-              <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => openWhatsAppPicker({})}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-whatsapp px-6 text-sm font-semibold text-white transition-all hover:bg-whatsapp-dark active:scale-[0.98] cursor-pointer whitespace-nowrap sm:w-auto sm:text-base"
-                >
-                  <MessageCircle className="h-5 w-5 shrink-0" />
-                  <span>{copy.hero.primaryCta}</span>
-                </button>
-                <a
-                  href="#units"
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/35 bg-black/35 px-5 text-sm font-semibold text-white backdrop-blur-[2px] transition-all hover:bg-white/15 active:scale-[0.98] whitespace-nowrap sm:h-12 sm:w-auto"
-                >
-                  <span>{copy.hero.secondaryCta}</span>
-                  <ArrowIcon className="h-4 w-4 shrink-0" />
-                </a>
-              </div>
+            <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-ink-muted sm:text-base">
+              {copy.hero.subtitle}
+            </p>
 
-              {/* Quick unit jump links */}
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/90 sm:mt-6 sm:text-sm">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleFilterChange('2bhk');
-                    document.getElementById('units')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="py-1 font-semibold text-white underline underline-offset-4 hover:text-amber-300 cursor-pointer tabular-nums"
-                >
-                  {copy.hero.quick2bhk}
-                </button>
-                <span aria-hidden="true" className="text-white/40">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleFilterChange('3bhk');
-                    document.getElementById('units')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="py-1 font-semibold text-white underline underline-offset-4 hover:text-amber-300 cursor-pointer tabular-nums"
-                >
-                  {copy.hero.quick3bhk}
-                </button>
-              </div>
-
-              {/* All 4 agents cleanly tappable */}
-              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-white/15 pt-3.5 text-xs text-white/85 sm:mt-5 sm:pt-4">
-                {WHATSAPP_LINES.map((line, index) => (
-                  <span key={line.id} className="inline-flex items-center gap-3">
-                    {index > 0 && (
-                      <span aria-hidden="true" className="text-white/35">
-                        ·
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => openWhatsAppPicker({})}
-                      className="inline-flex items-center gap-1.5 py-0.5 hover:text-amber-300 transition-colors cursor-pointer"
-                    >
-                      <span className="text-white/75">{line.label[language]}</span>
-                      <span dir="ltr" className="font-semibold text-white tabular-nums">
-                        {line.displayNumber}
-                      </span>
-                    </button>
-                  </span>
-                ))}
-              </div>
+            {/* Quick unit price jumps */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  handleFilterChange('2bhk');
+                  document.getElementById('units')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="font-semibold text-maroon underline underline-offset-4 hover:text-maroon-dark cursor-pointer tabular-nums"
+              >
+                {copy.hero.quick2bhk}
+              </button>
+              <span aria-hidden="true" className="text-border-warm">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  handleFilterChange('3bhk');
+                  document.getElementById('units')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="font-semibold text-maroon underline underline-offset-4 hover:text-maroon-dark cursor-pointer tabular-nums"
+              >
+                {copy.hero.quick3bhk}
+              </button>
             </div>
           </div>
         </section>
@@ -573,12 +558,12 @@ export default function App() {
         />
       </main>
 
-      {/* Deep Wine Burgundy Footer matching brand reference */}
+      {/* Deep Wine Burgundy 3-Column Footer with Google Maps Location in the Middle */}
       <footer className="bg-wine text-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
-            {/* Left column: Seamless white Gitco logo + brand statement */}
-            <div className="max-w-md">
+          <div className="grid gap-10 md:grid-cols-3 md:items-start md:gap-8">
+            {/* Left column: Seamless white Gitco logo + short tagline */}
+            <div className="max-w-xs">
               <img
                 src={BRAND_LOGO_WINE_URL}
                 alt={copy.brand}
@@ -588,25 +573,52 @@ export default function App() {
                 loading="lazy"
                 decoding="async"
               />
-              <p className="mt-5 text-sm leading-relaxed text-white/85 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-white/85">
                 {copy.footer.tagline}
               </p>
             </div>
 
+            {/* Middle column: Location & Google Maps link */}
+            <div className="md:justify-self-center">
+              <h2 className="text-lg font-bold tracking-wide text-white sm:text-xl">
+                {copy.footer.locationHeading}
+              </h2>
+
+              <div className="mt-5 space-y-3">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
+                  <p className="text-sm leading-snug text-white/90 sm:text-base">
+                    {OFFICE_INFO.propertyArea[language]}
+                  </p>
+                </div>
+
+                <a
+                  href={OFFICE_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20 active:scale-[0.98]"
+                >
+                  <MapPin className="h-4 w-4 shrink-0" />
+                  <span>{copy.footer.openMapBtn}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                </a>
+              </div>
+            </div>
+
             {/* Right column: Clean CONTACT block with Phone & Email */}
-            <div className="md:justify-self-end md:min-w-[280px]">
+            <div className="md:justify-self-end md:min-w-[240px]">
               <h2 className="text-lg font-bold tracking-wide text-white sm:text-xl">
                 {copy.footer.contactHeading}
               </h2>
 
-              <div className="mt-6 space-y-5">
+              <div className="mt-5 space-y-4">
                 <a
                   href={OFFICE_INFO.landlineHref}
-                  className="group flex items-start gap-3.5 transition-opacity hover:opacity-90"
+                  className="group flex items-start gap-3 transition-opacity hover:opacity-90"
                 >
                   <Phone className="mt-1 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
                   <div>
-                    <p className="text-xs text-white/75 sm:text-sm">
+                    <p className="text-xs text-white/75">
                       {copy.footer.phoneLabel}
                     </p>
                     <p
@@ -620,16 +632,16 @@ export default function App() {
 
                 <a
                   href={`mailto:${OFFICE_INFO.email}`}
-                  className="group flex items-start gap-3.5 transition-opacity hover:opacity-90"
+                  className="group flex items-start gap-3 transition-opacity hover:opacity-90"
                 >
                   <Mail className="mt-1 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
                   <div>
-                    <p className="text-xs text-white/75 sm:text-sm">
+                    <p className="text-xs text-white/75">
                       {copy.footer.emailLabel}
                     </p>
                     <p
                       dir="ltr"
-                      className="mt-0.5 break-all text-base font-bold text-white group-hover:underline underline-offset-4 sm:text-lg"
+                      className="mt-0.5 break-all text-base font-bold text-white group-hover:underline underline-offset-4"
                     >
                       {OFFICE_INFO.email}
                     </p>

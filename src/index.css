@@ -68,28 +68,6 @@
   display: none;
 }
 
-/* Slow circular left-to-right GPU-composited marquee for hero exterior -> interior strip */
-@keyframes marqueeLeftToRight {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
-.hero-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marqueeLeftToRight 82s linear infinite;
-}
-
-.hero-marquee-wrapper:hover .hero-marquee-track,
-.hero-marquee-wrapper:focus-within .hero-marquee-track {
-  animation-play-state: paused;
-}
-
 @keyframes modalIn {
   from {
     opacity: 0;
@@ -166,10 +144,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-marquee-track {
-    animation: none;
-    transform: translate3d(0, 0, 0);
-  }
   .animate-modal-in,
   .animate-sheet-in,
   .animate-drawer-ltr,
