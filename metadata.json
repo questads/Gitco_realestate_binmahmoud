@@ -1,0 +1,6 @@
+{
+  "name": "Gitco Real Estate Qatar",
+  "description": "Bilingual English and Arabic real estate lead-generation landing page for Gitco Real Estate in Doha, Qatar featuring 2BHK, 3BHK, and 4BHK residences, dual-line Click-to-WhatsApp booking, and viewing inquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf7f2;
+  --color-sandstone: #f2ece2;
+  --color-border-warm: #e2d7c7;
+  --color-maroon: #6a0e1b;
+  --color-maroon-dark: #520a14;
+  --color-wine: #3b1322;
+  --color-wine-dark: #2d0e1a;
+  --color-maroon-soft: #f6ecef;
+  --color-amber-brand: #e07a16;
+  --color-amber-dark: #be630c;
+  --color-whatsapp: #128c4a;
+  --color-whatsapp-dark: #0e703b;
+  --color-ink: #1f1816;
+  --color-ink-muted: #5d514b;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Cairo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slow circular left-to-right GPU-composited marquee for hero exterior -> interior strip */
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeLeftToRight 82s linear infinite;
+}
+
+.hero-marquee-wrapper:hover .hero-marquee-track,
+.hero-marquee-wrapper:focus-within .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerInRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sheet-in {
+  animation: sheetIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-ltr {
+  animation: drawerInRight 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-rtl {
+  animation: drawerInLeft 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+  }
+  .animate-modal-in,
+  .animate-sheet-in,
+  .animate-drawer-ltr,
+  .animate-drawer-rtl,
+  .animate-toast-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
