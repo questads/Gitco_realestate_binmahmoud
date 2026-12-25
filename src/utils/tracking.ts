@@ -12,6 +12,7 @@ const WA_CLICKS_KEY = 'gitco_wa_clicks_v2';
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
+    gtag_report_conversion?: (url?: string) => boolean;
   }
 }
 
@@ -69,6 +70,12 @@ export function trackEvent(
     timestamp: new Date().toISOString(),
     ...payload,
   });
+}
+
+export function reportContactConversion(): void {
+  if (typeof window !== 'undefined' && typeof window.gtag_report_conversion === 'function') {
+    window.gtag_report_conversion();
+  }
 }
 
 export function buildWhatsAppMessage(

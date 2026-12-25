@@ -33,7 +33,7 @@ import {
   WhatsAppContext,
   WhatsAppLine,
 } from './types/property';
-import { captureAttribution, trackEvent } from './utils/tracking';
+import { captureAttribution, reportContactConversion, trackEvent } from './utils/tracking';
 
 const UNIT_FILTERS: UnitCategory[] = ['all', '2bhk', '3bhk'];
 type GalleryFilter = 'all' | 'exterior' | 'interior' | 'amenities';
@@ -115,6 +115,7 @@ export default function App() {
       utm_campaign: attribution.utmCampaign,
       gclid: attribution.gclid,
     });
+    reportContactConversion();
   };
 
   const handleCopyNumber = (num: string) => {
@@ -614,6 +615,7 @@ export default function App() {
               <div className="mt-5 space-y-4">
                 <a
                   href={OFFICE_INFO.landlineHref}
+                  onClick={reportContactConversion}
                   className="group flex items-start gap-3 transition-opacity hover:opacity-90"
                 >
                   <Phone className="mt-1 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
@@ -632,6 +634,7 @@ export default function App() {
 
                 <a
                   href={`mailto:${OFFICE_INFO.email}`}
+                  onClick={reportContactConversion}
                   className="group flex items-start gap-3 transition-opacity hover:opacity-90"
                 >
                   <Mail className="mt-1 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
@@ -680,6 +683,7 @@ export default function App() {
         </button>
         <a
           href={WHATSAPP_LINES[0].telHref}
+          onClick={reportContactConversion}
           className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border-warm bg-ivory px-4 text-sm font-semibold text-ink transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
         >
           <Phone className="h-4 w-4 shrink-0" />

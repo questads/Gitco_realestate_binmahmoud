@@ -8,7 +8,11 @@ import {
   WhatsAppContext,
   WhatsAppLine,
 } from '../types/property';
-import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/tracking';
+import {
+  buildWhatsAppMessage,
+  buildWhatsAppUrl,
+  reportContactConversion,
+} from '../utils/tracking';
 
 interface WhatsAppSelectorModalProps {
   isOpen: boolean;
@@ -187,6 +191,7 @@ export function WhatsAppSelectorModal({
                     </a>
                     <a
                       href={line.telHref}
+                      onClick={reportContactConversion}
                       className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border-warm bg-white px-4 text-sm font-medium text-ink transition-all hover:border-maroon/40 hover:text-maroon active:scale-[0.98] whitespace-nowrap shrink-0"
                     >
                       <Phone className="h-4 w-4 shrink-0" />

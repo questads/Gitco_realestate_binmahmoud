@@ -16,7 +16,11 @@ import {
   WhatsAppContext,
   WhatsAppLine,
 } from '../types/property';
-import { buildWhatsAppMessage, buildWhatsAppUrl } from '../utils/tracking';
+import {
+  buildWhatsAppMessage,
+  buildWhatsAppUrl,
+  reportContactConversion,
+} from '../utils/tracking';
 
 interface DirectContactSectionProps {
   language: Language;
@@ -112,6 +116,7 @@ export function DirectContactSection({
                   </a>
                   <a
                     href={line.telHref}
+                    onClick={reportContactConversion}
                     className="inline-flex h-12 items-center justify-center gap-1.5 rounded-lg border border-border-warm bg-ivory px-4 text-sm font-medium text-ink transition-all hover:border-maroon/40 hover:text-maroon active:scale-[0.98] whitespace-nowrap shrink-0 sm:h-11"
                   >
                     <Phone className="h-4 w-4 shrink-0" />
@@ -128,6 +133,7 @@ export function DirectContactSection({
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <a
               href={OFFICE_INFO.landlineHref}
+              onClick={reportContactConversion}
               className="group flex items-start gap-3 transition-colors"
             >
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-maroon-soft text-maroon">
@@ -157,6 +163,7 @@ export function DirectContactSection({
                 <div className="mt-0.5 flex items-center gap-1.5">
                   <a
                     href={`mailto:${OFFICE_INFO.email}`}
+                    onClick={reportContactConversion}
                     dir="ltr"
                     className="truncate text-sm font-semibold text-ink hover:text-maroon"
                   >
