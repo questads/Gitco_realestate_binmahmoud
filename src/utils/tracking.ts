@@ -13,6 +13,7 @@ declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
     gtag_report_conversion?: (url?: string) => boolean;
+    gtagSendEvent?: (url?: string, buttonName?: string) => boolean;
   }
 }
 
@@ -75,6 +76,18 @@ export function trackEvent(
 export function reportContactConversion(): void {
   if (typeof window !== 'undefined' && typeof window.gtag_report_conversion === 'function') {
     window.gtag_report_conversion();
+  }
+}
+
+export function reportLeadEvent(buttonName: string): void {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'whatsapp_button_click',
+    button_name: buttonName,
+    timestamp: new Date().toISOString(),
+  });
+  if (typeof window !== 'undefined' && typeof window.gtagSendEvent === 'function') {
+    window.gtagSendEvent(undefined, buttonName);
   }
 }
 

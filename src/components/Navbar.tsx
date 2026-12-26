@@ -1,6 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { BRAND_LOGO_WINE_URL, UI_COPY } from '../data/content';
 import { Language } from '../types/property';
+import { reportLeadEvent } from '../utils/tracking';
 
 interface NavbarProps {
   language: Language;
@@ -64,8 +65,13 @@ export function Navbar({ language, onToggleLanguage, onOpenWhatsApp }: NavbarPro
           </button>
 
           <button
+            id="button_whatsapp_1"
+            data-button-name="button_whatsapp_1"
             type="button"
-            onClick={onOpenWhatsApp}
+            onClick={() => {
+              reportLeadEvent('button_whatsapp_1');
+              onOpenWhatsApp();
+            }}
             className="inline-flex h-10 items-center gap-1.5 rounded-md bg-whatsapp px-3.5 text-xs font-semibold text-white transition-all hover:bg-whatsapp-dark active:scale-95 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/50 sm:h-9 sm:px-4 sm:text-sm"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, MapPin, MessageCircle, X } from 'lucide-react';
 import { UI_COPY } from '../data/content';
 import { Language, Residence } from '../types/property';
+import { reportLeadEvent } from '../utils/tracking';
 
 interface ResidenceDetailDrawerProps {
   residence: Residence | null;
@@ -210,8 +211,11 @@ export function ResidenceDetailDrawer({
 
         <div className="border-t border-border-warm bg-ivory px-5 py-4 sm:px-6">
           <button
+            id="button_whatsapp_5"
+            data-button-name="button_whatsapp_5"
             type="button"
             onClick={() => {
+              reportLeadEvent('button_whatsapp_5');
               onClose();
               onBookWhatsApp(residence);
             }}

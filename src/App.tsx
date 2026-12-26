@@ -33,7 +33,12 @@ import {
   WhatsAppContext,
   WhatsAppLine,
 } from './types/property';
-import { captureAttribution, reportContactConversion, trackEvent } from './utils/tracking';
+import {
+  captureAttribution,
+  reportContactConversion,
+  reportLeadEvent,
+  trackEvent,
+} from './utils/tracking';
 
 const UNIT_FILTERS: UnitCategory[] = ['all', '2bhk', '3bhk'];
 type GalleryFilter = 'all' | 'exterior' | 'interior' | 'amenities';
@@ -183,9 +188,12 @@ export default function App() {
                   }`}
                 >
                   <button
+                    id="button_whatsapp_2"
+                    data-button-name="button_whatsapp_2"
                     type="button"
                     onClick={(event) => {
                       event.stopPropagation();
+                      reportLeadEvent('button_whatsapp_2');
                       openWhatsAppPicker({});
                     }}
                     className="inline-flex h-12 w-full max-w-[260px] items-center justify-center gap-2 rounded-lg bg-whatsapp px-8 text-base font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.4)] ring-1 ring-white/25 transition-all hover:bg-whatsapp-dark active:scale-[0.98] cursor-pointer whitespace-nowrap sm:w-auto sm:max-w-none"
@@ -433,8 +441,15 @@ export default function App() {
 
                     <div className="mt-5 flex items-center gap-2.5 border-t border-border-warm pt-4">
                       <button
+                        id={unit.unitType === '2bhk' ? 'button_whatsapp_3' : 'button_whatsapp_4'}
+                        data-button-name={unit.unitType === '2bhk' ? 'button_whatsapp_3' : 'button_whatsapp_4'}
                         type="button"
-                        onClick={() => openWhatsAppPicker({ residence: unit })}
+                        onClick={() => {
+                          reportLeadEvent(
+                            unit.unitType === '2bhk' ? 'button_whatsapp_3' : 'button_whatsapp_4'
+                          );
+                          openWhatsAppPicker({ residence: unit });
+                        }}
                         className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 text-sm font-semibold text-white transition-all hover:bg-whatsapp-dark active:scale-[0.98] cursor-pointer whitespace-nowrap sm:h-11"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" />
@@ -614,8 +629,13 @@ export default function App() {
 
               <div className="mt-5 space-y-4">
                 <a
+                  id="button_call_footer"
+                  data-button-name="button_call_footer"
                   href={OFFICE_INFO.landlineHref}
-                  onClick={reportContactConversion}
+                  onClick={() => {
+                    reportLeadEvent('button_call_footer');
+                    reportContactConversion();
+                  }}
                   className="group flex items-start gap-3 transition-opacity hover:opacity-90"
                 >
                   <Phone className="mt-1 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
@@ -633,8 +653,13 @@ export default function App() {
                 </a>
 
                 <a
+                  id="button_email_footer"
+                  data-button-name="button_email_footer"
                   href={`mailto:${OFFICE_INFO.email}`}
-                  onClick={reportContactConversion}
+                  onClick={() => {
+                    reportLeadEvent('button_email_footer');
+                    reportContactConversion();
+                  }}
                   className="group flex items-start gap-3 transition-opacity hover:opacity-90"
                 >
                   <Mail className="mt-1 h-5 w-5 shrink-0 text-white" strokeWidth={1.75} />
@@ -674,16 +699,26 @@ export default function App() {
       {/* Slim Safe-Area-Aware Mobile Sticky Bottom Action Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-border-warm bg-white/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden">
         <button
+          id="button_whatsapp_6"
+          data-button-name="button_whatsapp_6"
           type="button"
-          onClick={() => openWhatsAppPicker({})}
+          onClick={() => {
+            reportLeadEvent('button_whatsapp_6');
+            openWhatsAppPicker({});
+          }}
           className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 text-sm font-semibold text-white transition-all active:scale-[0.98] whitespace-nowrap"
         >
           <MessageCircle className="h-4.5 w-4.5 shrink-0" />
           <span>{copy.mobileBar.whatsapp}</span>
         </button>
         <a
+          id="button_call_mobile"
+          data-button-name="button_call_mobile"
           href={WHATSAPP_LINES[0].telHref}
-          onClick={reportContactConversion}
+          onClick={() => {
+            reportLeadEvent('button_call_mobile');
+            reportContactConversion();
+          }}
           className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border-warm bg-ivory px-4 text-sm font-semibold text-ink transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
         >
           <Phone className="h-4 w-4 shrink-0" />

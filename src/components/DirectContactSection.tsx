@@ -20,6 +20,7 @@ import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   reportContactConversion,
+  reportLeadEvent,
 } from '../utils/tracking';
 
 interface DirectContactSectionProps {
@@ -65,9 +66,11 @@ export function DirectContactSection({
 
         {/* 4 named agent cards balanced cleanly in a 2x2 grid */}
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {WHATSAPP_LINES.map((line) => {
+          {WHATSAPP_LINES.map((line, index) => {
             const waHref = buildWhatsAppUrl(line.waNumber, generalMessage);
             const isCopied = copiedId === line.id;
+            const waButtonName = `button_whatsapp_${7 + index}`;
+            const callButtonName = `button_call_${1 + index}`;
             return (
               <div
                 key={line.id}
@@ -105,18 +108,28 @@ export function DirectContactSection({
 
                 <div className="mt-5 flex items-center gap-2.5">
                   <a
+                    id={waButtonName}
+                    data-button-name={waButtonName}
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => onDirectWhatsAppClick(line, {})}
+                    onClick={() => {
+                      reportLeadEvent(waButtonName);
+                      onDirectWhatsAppClick(line, {});
+                    }}
                     className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 text-sm font-semibold text-white transition-all hover:bg-whatsapp-dark active:scale-[0.98] whitespace-nowrap sm:h-11"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
                     <span>{copy.openWhatsApp}</span>
                   </a>
                   <a
+                    id={callButtonName}
+                    data-button-name={callButtonName}
                     href={line.telHref}
-                    onClick={reportContactConversion}
+                    onClick={() => {
+                      reportLeadEvent(callButtonName);
+                      reportContactConversion();
+                    }}
                     className="inline-flex h-12 items-center justify-center gap-1.5 rounded-lg border border-border-warm bg-ivory px-4 text-sm font-medium text-ink transition-all hover:border-maroon/40 hover:text-maroon active:scale-[0.98] whitespace-nowrap shrink-0 sm:h-11"
                   >
                     <Phone className="h-4 w-4 shrink-0" />
@@ -132,8 +145,13 @@ export function DirectContactSection({
         <div className="mt-6 rounded-2xl border border-border-warm bg-white p-5 sm:p-6">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <a
+              id="button_call_office"
+              data-button-name="button_call_office"
               href={OFFICE_INFO.landlineHref}
-              onClick={reportContactConversion}
+              onClick={() => {
+                reportLeadEvent('button_call_office');
+                reportContactConversion();
+              }}
               className="group flex items-start gap-3 transition-colors"
             >
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-maroon-soft text-maroon">
@@ -162,8 +180,13 @@ export function DirectContactSection({
                 </p>
                 <div className="mt-0.5 flex items-center gap-1.5">
                   <a
+                    id="button_email_contact"
+                    data-button-name="button_email_contact"
                     href={`mailto:${OFFICE_INFO.email}`}
-                    onClick={reportContactConversion}
+                    onClick={() => {
+                      reportLeadEvent('button_email_contact');
+                      reportContactConversion();
+                    }}
                     dir="ltr"
                     className="truncate text-sm font-semibold text-ink hover:text-maroon"
                   >

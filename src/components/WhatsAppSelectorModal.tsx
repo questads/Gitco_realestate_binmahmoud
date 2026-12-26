@@ -12,6 +12,7 @@ import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   reportContactConversion,
+  reportLeadEvent,
 } from '../utils/tracking';
 
 interface WhatsAppSelectorModalProps {
@@ -136,9 +137,11 @@ export function WhatsAppSelectorModal({
 
           {/* Exact 4 named agents: Rahim, Shameem, Salih, Muhsin */}
           <div className="space-y-2.5">
-            {WHATSAPP_LINES.map((line) => {
+            {WHATSAPP_LINES.map((line, index) => {
               const waHref = buildWhatsAppUrl(line.waNumber, message);
               const isCopied = copiedId === line.id;
+              const waButtonName = `button_whatsapp_${11 + index}`;
+              const callButtonName = `button_call_${5 + index}`;
               return (
                 <div
                   key={line.id}
@@ -177,10 +180,13 @@ export function WhatsAppSelectorModal({
 
                   <div className="mt-3 flex items-center gap-2.5">
                     <a
+                      id={waButtonName}
+                      data-button-name={waButtonName}
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => {
+                        reportLeadEvent(waButtonName);
                         onSelectLine(line, activeContext);
                         onClose();
                       }}
@@ -190,8 +196,13 @@ export function WhatsAppSelectorModal({
                       <span>{copy.openLineBtn}</span>
                     </a>
                     <a
+                      id={callButtonName}
+                      data-button-name={callButtonName}
                       href={line.telHref}
-                      onClick={reportContactConversion}
+                      onClick={() => {
+                        reportLeadEvent(callButtonName);
+                        reportContactConversion();
+                      }}
                       className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border-warm bg-white px-4 text-sm font-medium text-ink transition-all hover:border-maroon/40 hover:text-maroon active:scale-[0.98] whitespace-nowrap shrink-0"
                     >
                       <Phone className="h-4 w-4 shrink-0" />

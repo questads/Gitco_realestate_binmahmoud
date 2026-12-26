@@ -1,18 +1,15 @@
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google tags (GTM-KB8HWWPC, GTM-P8H3JRZR, AW-18654377883) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KB8HWWPC"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-P8H3JRZR"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8H3JRZR"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'GTM-P8H3JRZR');
       gtag('config', 'AW-18654377883');
     </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Event snippet for Contact conversion page
     In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
     <script>
@@ -28,6 +25,27 @@
       });
       return false;
     }
+    </script>
+    <!-- Google tag (gtag.js) event - delayed navigation helper -->
+    <script>
+      // Helper function to delay opening a URL until a gtag event is sent.
+      // Call it in response to an action that should navigate to a URL.
+      function gtagSendEvent(url, buttonName) {
+        var callback = function () {
+          if (typeof url === 'string') {
+            window.location = url;
+          }
+        };
+        var params = {
+          'event_callback': callback,
+          'event_timeout': 2000
+        };
+        if (buttonName) {
+          params.button_name = buttonName;
+        }
+        gtag('event', 'close_convert_lead', params);
+        return false;
+      }
     </script>
     <title>Gitco Real Estate Qatar | Furnished 2BHK &amp; 3BHK in Bin Mahmoud, Doha</title>
     <meta
